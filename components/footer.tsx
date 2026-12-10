@@ -66,20 +66,6 @@ export function Footer() {
           </div>
         </div>
       </div>
-
-      {/* Bottom Bar */}
-      <div className="border-t border-white/10">
-        <div className="container mx-auto px-4 py-6">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-white/50 text-sm">
-              © {new Date().getFullYear()} مركز البنيان للتقنية والصناعات الهندسية. جميع الحقوق محفوظة.
-            </p>
-            <p className="text-white/50 text-sm">
-              وزارة الدفاع - ليبيا
-            </p>
-          </div>
-        </div>
-      </div>
     </footer>
   )
 }
