@@ -9,7 +9,7 @@ const cairo = Cairo({
 
 export const metadata: Metadata = {
   title: 'مركز البنيان للتقنية والصناعات الهندسية',
-  description: 'مركز البنيان للتقنية والصناعات الهندسية - وزارة الدفاع - Al-Bunyan Center For Technology and Engineering Industries',
+  description: 'مركز البنيان للتقنية والصناعات الهندسية - Al-Bunyan Center For Technology and Engineering Industries',
 }
 
 export default function RootLayout({

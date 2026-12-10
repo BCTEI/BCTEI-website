@@ -28,7 +28,6 @@ export function HeroSection() {
         <div className="flex flex-col lg:flex-row items-center gap-12">
           {/* Content */}
           <div className="flex-1 text-center lg:text-right">
-            <p className="text-secondary font-medium mb-2 animate-fade-in" style={{ animationDelay: '100ms' }}>وزارة الدفاع</p>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-tight text-balance animate-fade-in-up" style={{ animationDelay: '200ms' }}>
               مركز <span className="gradient-text">البنيان</span>
               <br />

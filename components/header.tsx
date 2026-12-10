@@ -32,7 +32,6 @@ export function Header() {
               className="object-contain transition-transform duration-500 hover:rotate-180"
             />
             <div className="hidden sm:block">
-              <p className="text-xs text-muted-foreground">وزارة الدفاع</p>
               <h1 className="text-sm font-bold text-primary">مركز البنيان للتقنية والصناعات الهندسية</h1>
             </div>
           </Link>

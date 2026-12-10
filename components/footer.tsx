@@ -25,7 +25,6 @@ export function Footer() {
                 className="object-contain bg-white rounded-lg p-1 transition-transform duration-500 hover:rotate-180"
               />
               <div>
-                <p className="text-sm text-white/70">وزارة الدفاع</p>
                 <h3 className="font-bold">مركز البنيان للتقنية والصناعات الهندسية</h3>
               </div>
             </div>
@@ -56,7 +55,6 @@ export function Footer() {
             <h4 className="font-bold text-lg mb-6">تواصل معنا</h4>
             <ul className="space-y-3 text-white/70">
               <li>مصراته، ليبيا</li>
-              <li>وزارة الدفاع</li>
               <li>
                 <a href="mailto:info@bctei.ly" className="hover:text-secondary transition-colors">
                   info@bctei.ly
