@@ -277,6 +277,43 @@ If using an FTP client (e.g., FileZilla):
 
 Upload all contents of `out/` into `/public_html/`.
 
+### Step 5b — Deploy over SSH (recommended)
+
+One-time setup:
+
+1. Create a key: `ssh-keygen -t ed25519 -f ~/.ssh/bctei_ed25519 -C "bctei-deploy"`.
+2. cPanel → **SSH Access** → **Manage SSH Keys** → **Import Key**: paste the contents of `~/.ssh/bctei_ed25519.pub`, then click **Manage → Authorize**.
+3. Turn on shell access. On this plan there is no toggle in cPanel or the Client Area: open a Libyan Spider support ticket asking them to enable shell access (they did it for us on 2026-12-07). Until then, logins end with "Shell access is not enabled on your account!".
+4. Add to `~/.ssh/config` (server IP is "Shared IP Address" in cPanel's General Information box; Libyan Spider uses SSH port **6934**, not 22):
+
+   ```sshconfig
+   Host bctei
+       HostName <Shared IP Address>
+       Port 6934
+       User <cPanel username>
+       IdentityFile ~/.ssh/bctei_ed25519
+       IdentitiesOnly yes
+   ```
+
+5. Test: `ssh bctei 'pwd; ls public_html | head'`.
+
+Deploy:
+
+```bash
+bash scripts/deploy.sh        # builds, then a dry run: lists what would change, changes nothing
+bash scripts/deploy.sh --go   # builds and uploads for real
+```
+
+The server has no rsync, so the script streams `out/` as a tar archive into `~/.deploy-staging` first (the live site is untouched if the upload breaks), prints a plan (`+` new, `~` changed, `-` to delete), and only with `--go` copies it into `public_html/` and deletes stale files. It never touches the server-only `.htaccess`, `.well-known/`, `cgi-bin/`, `.user.ini` or `error_log`. The server runs cPanel's jailshell, which has no `/dev/fd`, so remote scripts can't use bash `<(...)`.
+
+Monitoring (shared hosting: no root, only your own account):
+
+```bash
+ssh bctei 'du -sh ~/public_html ~/mail'                  # disk used by the site and mailboxes
+ssh bctei 'tail -n 50 ~/access-logs/bctei.ly-ssl_log'    # recent HTTPS visits (older months: ~/logs/*.gz)
+ssh bctei 'tail -n 50 ~/public_html/error_log'           # Apache/PHP errors, if the file exists
+```
+
 ### Step 6 — Verify Deployment
 
 Visit your domain and confirm:
